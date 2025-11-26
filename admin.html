@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 10px; border-bottom: 1px solid #ccc; }
+    </style>
+</head>
+<body>
+
+<h1>Admin Dashboard - Feedback</h1>
+
+<table id="table">
+    <tr>
+        <th>Name</th><th>Email</th><th>Message</th>
+    </tr>
+</table>
+
+<script>
+    fetch("/feedback.json")
+    .then(res => res.json())
+    .then(data => {
+        let table = document.getElementById("table");
+        data.forEach(f => {
+            let row = `<tr>
+                <td>${f.name}</td>
+                <td>${f.email}</td>
+                <td>${f.message}</td>
+            </tr>`;
+            table.innerHTML += row;
+        });
+    });
+</script>
+
+</body>
+</html>

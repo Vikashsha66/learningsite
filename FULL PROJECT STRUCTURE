@@ -1,0 +1,12 @@
+project/
+│── public/
+│   ├── index.html
+│   ├── admin.html
+│   ├── style.css
+│   ├── script.js
+│   ├── logo.png          ← your custom logo
+│   ├── qrcode.png        ← auto-generated QR code
+│
+└── server.js             ← Node.js backend (sends email + stores feedback)
+└── feedback.json         ← Stored feedback
+└── package.json
